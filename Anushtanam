@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevaDharma</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .bg-gradient-background {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white text-gray-800 shadow-md p-4 sticky top-0 z-50 flex justify-between items-center">
+        <div class="flex items-center space-x-2 cursor-pointer" onclick="showPage('home')">
+            <h1 class="text-2xl font-extrabold text-gray-900">DevaDharma</h1>
+        </div>
+        <nav class="space-x-4 hidden md:flex">
+            <button class="text-gray-600 hover:text-gray-900 font-medium transition-colors" onclick="showPage('home')">Home</button>
+            <button class="text-gray-600 hover:text-gray-900 font-medium transition-colors" onclick="showPage('about')">About Us</button>
+            <button class="text-gray-600 hover:text-gray-900 font-medium transition-colors" onclick="showPage('contact')">Contact</button>
+            <button id="dashboardBtn" class="bg-gray-800 text-white font-bold py-2 px-4 rounded-full hover:bg-gray-700 transition duration-300" onclick="handleDashboardClick()">View Scholars</button>
+        </nav>
+        <!-- Mobile hamburger menu -->
+        <div class="md:hidden">
+            <button onclick="toggleMobileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu Overlay -->
+        <div id="mobileMenu" class="fixed inset-0 bg-gray-900 bg-opacity-90 z-40 hidden">
+            <div class="flex justify-end p-4">
+                <button onclick="toggleMobileMenu()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="flex flex-col items-center justify-center h-full space-y-8 text-2xl text-white">
+                <button class="hover:text-gray-300" onclick="showPage('home'); toggleMobileMenu();">Home</button>
+                <button class="hover:text-gray-300" onclick="showPage('about'); toggleMobileMenu();">About Us</button>
+                <button class="hover:text-gray-300" onclick="showPage('contact'); toggleMobileMenu();">Contact</button>
+                <button class="bg-gray-200 text-gray-900 font-bold py-3 px-6 rounded-full hover:bg-gray-300 transition duration-300" onclick="handleDashboardClick(); toggleMobileMenu();">View Scholars</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- User ID Display -->
+    <div id="userIdContainer" class="absolute top-4 right-4 text-xs text-gray-500">
+        <p>User ID: Loading...</p>
+    </div>
+
+    <div class="container mx-auto p-4 md:p-8">
+        <!-- Home Page -->
+        <div id="home" class="page text-center p-8 bg-white rounded-lg shadow-lg">
+            <h2 class="text-4xl font-bold text-gray-900 mb-6">Connecting Tradition with Technology</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-10">
+                DevaDharma is an online platform that bridges the gap between those seeking spiritual services and the learned scholars who provide them.
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-6 md:space-y-0 md:space-x-8">
+                <div class="bg-gray-50 p-6 rounded-lg shadow-lg max-w-xs transition-transform duration-300 hover:scale-105">
+                    <div class="text-4xl mb-4">🙏</div>
+                    <h3 class="font-bold text-xl mb-2">For Yajmāna (Users)</h3>
+                    <p class="text-gray-600 mb-4">Find and book verified scholars for your ceremonies, both in-person and online.</p>
+                    <button class="bg-gray-800 text-white font-bold py-2 px-6 rounded-full hover:bg-gray-700 transition duration-300" onclick="handleRegister('yajman')">Book a Ritual</button>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-lg max-w-xs transition-transform duration-300 hover:scale-105">
+                    <div class="text-4xl mb-4">🕉️</div>
+                    <h3 class="font-bold text-xl mb-2">For Pandita (Scholars)</h3>
+                    <p class="text-gray-600 mb-4">Showcase your skills and connect with a wide network of individuals seeking your expertise.</p>
+                    <button class="bg-gray-800 text-white font-bold py-2 px-6 rounded-full hover:bg-gray-700 transition duration-300" onclick="handleRegister('pandita')">Join Our Network</button>
+                </div>
+            </div>
+            <div class="mt-16">
+                <h3 class="text-3xl font-bold mb-4">How It Works</h3>
+                <p class="text-gray-600 max-w-2xl mx-auto mb-8">Whether you are looking for a scholar or offering your services, our platform makes the process simple and transparent.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                    <div class="flex flex-col items-center">
+                        <div class="text-4xl mb-2">🔍</div>
+                        <h4 class="font-bold text-lg mb-1">Discover</h4>
+                        <p class="text-sm text-gray-500">Find scholars based on location, tradition, and service type.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="text-4xl mb-2">📅</div>
+                        <h4 class="font-bold text-lg mb-1">Book</h4>
+                        <p class="text-sm text-gray-500">Schedule your ritual or ceremony at your convenience.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="text-4xl mb-2">🤝</div>
+                        <h4 class="font-bold text-lg mb-1">Connect</h4>
+                        <p class="text-sm text-gray-500">Receive expert guidance and perform your rituals with confidence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page text-center p-8 bg-white rounded-lg shadow-lg hidden">
+            <h2 class="text-4xl font-bold text-gray-900 mb-6">Our Mission</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-10">
+                DevaDharma was founded on the principle of preserving ancient traditions while embracing modern accessibility. We aim to create a trusted and transparent platform where individuals can connect with authenticated scholars to fulfill their spiritual needs. Our focus is on ensuring the authenticity of knowledge and the purity of intent, making sacred rituals available to everyone, everywhere.
+            </p>
+            <h3 class="text-3xl font-bold mb-4">Our Values</h3>
+            <ul class="text-lg text-gray-700 max-w-2xl mx-auto list-disc list-inside">
+                <li>**Authenticity:** We verify the credentials of every scholar on our platform.</li>
+                <li>**Accessibility:** We make services available both online and in-person.</li>
+                <li>**Trust:** We ensure transparent booking and communication.</li>
+                <li>**Respect:** We honor all traditions and rituals with the utmost reverence.</li>
+            </ul>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page text-center p-8 bg-white rounded-lg shadow-lg hidden">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Contact Us</h2>
+            <p class="text-lg text-gray-600 mb-6">We'd love to hear from you. Please reach out with any questions or feedback.</p>
+            <div class="space-y-4 max-w-xl mx-auto">
+                <a href="mailto:contact@devadharma.com" class="bg-gray-800 text-white font-bold py-3 px-6 rounded-full block text-lg hover:bg-gray-700 transition duration-300">Email Us</a>
+                <p class="text-gray-500 text-sm">Or connect with us on social media.</p>
+                <div class="flex justify-center space-x-4 text-2xl text-gray-700">
+                    <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.6 9.15 8.44 9.87V15.4h-2.12v-3.47h2.12v-2.65c0-2.11 1.29-3.26 3.16-3.26 0.9 0 1.68 0.07 1.91 0.1v2.18h-1.28c-1.01 0-1.21 0.48-1.21 1.19v1.56h2.41l-0.31 3.47h-2.1v6.47c-4.84-0.72-8.44-4.88-8.44-9.87z" fill="#333"/></svg></a>
+                    <a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 3h-16c-1.1 0-2 0.9-2 2v14c0 1.1 0.9 2 2 2h16c1.1 0 2-0.9 2-2V5c0-1.1-0.9-2-2-2zm-8 7.5c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm6.5-1.5c-0.83 0-1.5 0.67-1.5 1.5s0.67 1.5 1.5 1.5 1.5-0.67 1.5-1.5-0.67-1.5-1.5-1.5z" fill="#333"/></svg></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Page -->
+        <div id="registration" class="page min-h-[calc(100vh-80px)] flex items-center justify-center p-8 hidden">
+            <form id="panditForm" class="max-w-xl w-full p-8 bg-white rounded-xl shadow-lg space-y-4">
+                <h2 class="text-3xl font-bold text-center text-gray-900 mb-6">Pandita Registration</h2>
+                <input class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 transition-all duration-200" type="text" id="formName" placeholder="Full Name" required />
+                <select class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 transition-all duration-200" id="formGotra" required>
+                    <option value="">Select Gotra</option>
+                    <option value="अत्रि">अत्रि</option>
+                    <option value="भारद्वाज">भारद्वाज</option>
+                    <option value="कश्यप">कश्यप</option>
+                    <option value="गौतम">गौतम</option>
+                    <option value="जमदग्नि">जमदग्नि</option>
+                    <option value="वशिष्ठ">वशिष्ठ</option>
+                    <option value="विश्वामित्र">विश्वामित्र</option>
+                </select>
+                <input class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 transition-all duration-200" type="text" id="formPravara" placeholder="Pravara" required />
+                <input class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 transition-all duration-200" type="text" id="formFatherName" placeholder="Father's Name (पितृनाम)" required />
+                <input class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 transition-all duration-200" type="text" id="formMotherName" placeholder="Mother's Name (मातृनाम)" required />
+                <input class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 transition-all duration-200" type="text" id="formEducationProof" placeholder="Education Proof URL/Link" />
+                <input class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 transition-all duration-200" type="text" id="formSkillProof" placeholder="Skill Proof URL/Link" />
+                <input class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 transition-all duration-200" type="text" id="formPhoto" placeholder="Photo URL" />
+                <div class="flex items-center space-x-4">
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" id="formOnlineServices" />
+                        <span>Online Services</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" id="formInPersonServices" />
+                        <span>In-person Services</span>
+                    </label>
+                </div>
+                <button id="submitBtn" class="w-full bg-gray-900 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-gray-700 transition duration-300" type="submit">Submit for Approval</button>
+            </form>
+        </div>
+        
+        <!-- Yajman Dashboard -->
+        <div id="yajman-dashboard" class="page p-8 text-center bg-white rounded-lg shadow-lg hidden">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Available Scholars for Rituals</h2>
+            <div id="scholarsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <p class="text-lg text-gray-500 col-span-full">Loading scholars...</p>
+            </div>
+        </div>
+
+        <!-- Pandit Dashboard -->
+        <div id="pandit-dashboard" class="page min-h-[calc(100vh-80px)] flex flex-col items-center justify-center p-8 text-center bg-white rounded-lg shadow-lg hidden">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Scholarly Dashboard</h2>
+            <div id="approvalStatus" class="text-yellow-600 font-bold text-lg">Your profile is pending approval. Thank you for your patience.</div>
+            <p class="mt-4 text-gray-600">You can update your details by submitting the form again.</p>
+            <button class="mt-6 bg-gray-900 text-white font-bold py-2 px-6 rounded-full shadow-lg hover:bg-gray-700 transition duration-300" onclick="showPage('registration')">Update Profile</button>
+        </div>
+    </div>
+
+    <!-- Message Box -->
+    <div id="messageBox" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-sm py-2 px-4 rounded-full shadow-lg hidden">
+        Message
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-6 text-center">
+        <p>&copy; 2024 DevaDharma. All rights reserved.</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+        import { getFirestore, doc, setDoc, onSnapshot, collection, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+        // Initialize Firebase
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app, auth, db;
+        let currentUser;
+        let isPandit = false;
+
+        const gotras = ["अत्रि", "भारद्वाज", "कश्यप", "गौतम", "जमदग्नि", "वशिष्ठ", "विश्वामित्र"];
+
+        const initFirebase = async () => {
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        currentUser = user;
+                        document.getElementById('userIdContainer').querySelector('p').innerText = `User ID: ${currentUser.uid}`;
+                        
+                        const userDocRef = doc(db, `artifacts/${appId}/users`, currentUser.uid);
+                        onSnapshot(userDocRef, (docSnap) => {
+                            if (docSnap.exists()) {
+                                const data = docSnap.data();
+                                isPandit = data.userType === 'pandita';
+                                updateDashboardButton();
+                                if (isPandit) {
+                                    onSnapshot(doc(db, `artifacts/${appId}/public/data/scholars`, currentUser.uid), (scholarSnap) => {
+                                        if (scholarSnap.exists()) {
+                                            const status = scholarSnap.data().isApproved ? 'Your profile has been approved!' : 'Your profile is pending approval. Thank you for your patience.';
+                                            document.getElementById('approvalStatus').innerText = status;
+                                            document.getElementById('approvalStatus').classList.toggle('text-green-600', scholarSnap.data().isApproved);
+                                            document.getElementById('approvalStatus').classList.toggle('text-yellow-600', !scholarSnap.data().isApproved);
+                                        }
+                                    });
+                                }
+                            }
+                        });
+                        
+                        // Fetch and render scholars for Yajman
+                        const scholarsQuery = collection(db, `artifacts/${appId}/public/data/scholars`);
+                        onSnapshot(scholarsQuery, (snapshot) => {
+                            const scholarsList = document.getElementById('scholarsList');
+                            scholarsList.innerHTML = '';
+                            if (snapshot.empty) {
+                                scholarsList.innerHTML = '<p class="text-lg text-gray-500 col-span-full">No scholars are currently registered. Please check back later.</p>';
+                            } else {
+                                snapshot.forEach(doc => {
+                                    const scholar = doc.data();
+                                    scholarsList.innerHTML += `
+                                        <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center">
+                                            <img class="w-24 h-24 rounded-full mb-4 object-cover" src="${scholar.photo || `https://placehold.co/100x100/e0e7ff/1e3a8a?text=Pandit`}" alt="${scholar.name}" />
+                                            <h3 class="text-xl font-bold text-gray-900">${scholar.name}</h3>
+                                            <p class="text-sm text-gray-600 my-2">Gotra: ${scholar.gotra}</p>
+                                            <div class="flex space-x-2 my-2">
+                                                ${scholar.onlineServices ? '<span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">Online</span>' : ''}
+                                                ${scholar.inPersonServices ? '<span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">In-Person</span>' : ''}
+                                            </div>
+                                            <p class="text-sm text-gray-500 text-center">${scholar.skillProof ? 'Skills: ' + scholar.skillProof : 'No skills provided.'}</p>
+                                            <button class="mt-4 bg-gray-900 text-white font-bold py-2 px-6 rounded-full shadow-lg hover:bg-gray-700 transition duration-300">Book Service</button>
+                                        </div>
+                                    `;
+                                });
+                            }
+                        });
+                    }
+                });
+            } catch (error) {
+                console.error("Error initializing Firebase:", error);
+            }
+        };
+
+        const updateDashboardButton = () => {
+            const dashboardBtn = document.getElementById('dashboardBtn');
+            if (isPandit) {
+                dashboardBtn.innerText = 'Dashboard';
+            } else {
+                dashboardBtn.innerText = 'View Scholars';
+            }
+        };
+
+        window.showPage = (pageId) => {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+        };
+
+        window.handleDashboardClick = () => {
+            if (isPandit) {
+                showPage('pandit-dashboard');
+            } else {
+                showPage('yajman-dashboard');
+            }
+        };
+
+        window.handleRegister = async (type) => {
+            if (type === 'yajman' && currentUser) {
+                const userDocRef = doc(db, `artifacts/${appId}/users`, currentUser.uid);
+                await setDoc(userDocRef, { userType: 'yajman' }, { merge: true });
+                showMessage('Registration successful! You are now a Yajmāna.');
+                showPage('yajman-dashboard');
+            } else {
+                showPage('registration');
+            }
+        };
+        
+        window.onload = initFirebase;
+
+        const form = document.getElementById('panditForm');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Submitting...';
+
+            const scholarData = {
+                name: document.getElementById('formName').value,
+                gotra: document.getElementById('formGotra').value,
+                pravara: document.getElementById('formPravara').value,
+                fatherName: document.getElementById('formFatherName').value,
+                motherName: document.getElementById('formMotherName').value,
+                educationProof: document.getElementById('formEducationProof').value,
+                skillProof: document.getElementById('formSkillProof').value,
+                photo: document.getElementById('formPhoto').value,
+                onlineServices: document.getElementById('formOnlineServices').checked,
+                inPersonServices: document.getElementById('formInPersonServices').checked,
+                isApproved: false,
+                userId: currentUser.uid,
+            };
+
+            try {
+                const userDocRef = doc(db, `artifacts/${appId}/users`, currentUser.uid);
+                await setDoc(userDocRef, { userType: 'pandita', name: scholarData.name }, { merge: true });
+
+                const scholarDocRef = doc(db, `artifacts/${appId}/public/data/scholars`, currentUser.uid);
+                await setDoc(scholarDocRef, scholarData);
+
+                showMessage('Scholarly profile submitted for review!');
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Submit for Approval';
+                showPage('pandit-dashboard');
+            } catch (error) {
+                console.error("Error submitting pandit data:", error);
+                showMessage('Submission failed. Please try again.');
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Submit for Approval';
+            }
+        });
+
+        window.showMessage = (msg) => {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.innerText = msg;
+            messageBox.classList.remove('hidden');
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 3000);
+        };
+        
+        window.toggleMobileMenu = () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        };
+    </script>
+</body>
+</html>
